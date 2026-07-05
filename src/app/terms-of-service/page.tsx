@@ -44,9 +44,34 @@ const sections = [
     content: "You agree not to: upload illegal, harmful, harassing, defamatory, or obscene content; impersonate any person or entity; engage in spam or unauthorized advertising; interfere with the Service or its servers; attempt to gain unauthorized access to any part of the Service; reverse engineer or decompile any part of the App; scrape or extract data using automated means without our written consent; or use the Service for any fraudulent or illegal purpose.",
   },
   {
-    id: "reporting",
-    title: "5. Content Reporting and Moderation",
-    content: "If you encounter content that violates these Terms, use the Report option available on any post (tap the three-dot menu → Report). We will review reported content and may remove it or take action against violating accounts. We reserve the right to remove any content and suspend or terminate any account at our sole discretion, with or without notice, for conduct we determine is harmful to the Service or its community.",
+    id: "moderation",
+    title: "5. Content Moderation, Reporting & Blocking",
+    subsections: [
+      {
+        title: "5.1 Zero Tolerance for Objectionable Content",
+        content: "Amatra has zero tolerance for objectionable content and abusive users. Objectionable content includes, without limitation, harassment or bullying, hate speech, threats, sexually explicit or obscene material, graphic violence, spam, misinformation, and impersonation, as well as anything illegal or in violation of these Terms. By using the Service you agree not to post such content or behave abusively toward others. Accounts that do so may be removed.",
+      },
+      {
+        title: "5.2 Reporting a Post",
+        content: "To report a post, tap the three-dot (⋮) menu on the post and select Report, then choose a reason — Spam, Harassment, Inappropriate Content, Misinformation, or Other — and submit. Reports are anonymous; the reported user is not told who submitted the report.",
+      },
+      {
+        title: "5.3 Reporting a Comment",
+        content: "To report a comment, press and hold (or swipe) the comment and tap the report (!) icon, then choose a reason. The comment is hidden from your view immediately and sent to our team for review.",
+      },
+      {
+        title: "5.4 Reporting a User",
+        content: "To report a user, open their profile, tap the three-dot (⋮) menu, and select Report. After reporting a post or comment you are also offered the option to block the user in the same flow. Reporting a user uses the same reason categories as reporting a post.",
+      },
+      {
+        title: "5.5 Blocking a User",
+        content: "You can block a user from their profile (three-dot ⋮ menu → Block) or from any of their posts or comments (⋮ / report menu → Block). When you block someone: you will no longer see their posts or comments; they can no longer view your profile beyond your username — your posts, followers, following, likes, and other activity are hidden from them; and any follow relationship between you, in either direction, is removed. The blocked user is not notified, but if they open your profile they will see a message indicating that you have blocked them. Blocking does not prevent you from viewing their content — you can still open their profile and posts if you choose. You can review and unblock people you have blocked at any time in Settings → Blocked Users.",
+      },
+      {
+        title: "5.6 Our Response",
+        content: "We review reported content and act on objectionable content and abusive users within 24 hours — removing the content and, where appropriate, suspending or terminating the responsible account. We reserve the right to remove any content and suspend or terminate any account at our sole discretion, with or without notice, for conduct we determine is harmful to the Service or its community.",
+      },
+    ],
   },
   {
     id: "third-party",
@@ -196,7 +221,7 @@ export default function TermsOfServicePage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Last Updated: May 22, 2026
+            Last Updated: July 5, 2026
           </motion.p>
           <motion.p
             className="font-geist-mono text-base max-w-2xl leading-relaxed mt-6"

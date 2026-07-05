@@ -4,20 +4,30 @@ import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { useTheme } from "@/context/ThemeContext"
 import PageLayout from "@/components/ui/PageLayout"
-import { ArrowLeft, Heart, MessageCircle, Bookmark, User, Calendar, Tag } from "lucide-react"
+import PostCard from "@/components/App/PostCard"
+import type { OutfitComponent } from "@/types/post"
+import { ArrowLeft, ShoppingBag, User } from "lucide-react"
 
-const API_BASE = 'https://amatra-backend-225910516553.asia-south2.run.app'
+const API_BASE = 'https://api.amatra.co'
+const SITE_URL = 'https://amatra.co'
 
-interface OutfitComponent {
+// Mirrors the app's product slots (products.tsx)
+const SLOT_LABELS: Record<string, string> = {
+  model: 'Full Look',
+  head: 'Headwear',
+  chest1: 'Top',
+  chest2: 'Outerwear',
+  legs: 'Bottoms',
+  foot: 'Footwear',
+}
+const SLOT_ORDER = ['model', 'head', 'chest1', 'chest2', 'legs', 'foot']
+
+interface ApiOutfitComponent {
   id: string
   assetId: string
   url: string
   productName: string
   productURL: string
-}
-
-interface OutfitComponents {
-  [key: string]: OutfitComponent
 }
 
 interface Outfit {
@@ -27,7 +37,7 @@ interface Outfit {
   imageUrl: string
   createdAt: string
   usedInPost: boolean
-  components: OutfitComponents
+  components: Record<string, ApiOutfitComponent>
 }
 
 interface PostUser {
@@ -55,6 +65,19 @@ interface PublicPost {
   isFollowedBy: boolean
 }
 
+function formatRelativeTime(dateStr: string): string {
+  const diff = Date.now() - new Date(dateStr).getTime()
+  const s = Math.floor(diff / 1000)
+  if (s < 60) return `${s}s ago`
+  const m = Math.floor(s / 60)
+  if (m < 60) return `${m}m ago`
+  const h = Math.floor(m / 60)
+  if (h < 24) return `${h}h ago`
+  const d = Math.floor(h / 24)
+  if (d < 7) return `${d}d ago`
+  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
 export default function PublicPostPage() {
   const { colors } = useTheme()
   const params = useParams()
@@ -68,10 +91,7 @@ export default function PublicPostPage() {
       try {
         const postId = params.id as string
         const response = await fetch(`${API_BASE}/public/post/${postId}`)
-        if (!response.ok) {
-          throw new Error('Post not found')
-        }
-        
+        if (!response.ok) throw new Error('Post not found')
         const data = await response.json()
         setPost(data.data)
       } catch (err) {
@@ -80,34 +100,20 @@ export default function PublicPostPage() {
         setLoading(false)
       }
     }
-
-    if (params.id) {
-      fetchPost()
-    }
+    if (params.id) fetchPost()
   }, [params.id])
-
-  const formatDate = (dateString: string) => {
-    if (typeof window === 'undefined') return dateString
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    })
-  }
-
-  const handleDownload = () => {
-    // Scroll to top and show app promotion
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
 
   if (loading) {
     return (
       <PageLayout>
-        <div className="container mx-auto px-4 py-8 animate-pulse">
-          <div className="h-8 w-32 mb-4 rounded" style={{ backgroundColor: colors.lightBackground }} />
-          <div className="h-64 w-full rounded mb-4" style={{ backgroundColor: colors.lightBackground }} />
-          <div className="h-4 w-full mb-2 rounded" style={{ backgroundColor: colors.lightBackground }} />
-          <div className="h-4 w-3/4 rounded" style={{ backgroundColor: colors.lightBackground }} />
+        <div className="mx-auto w-full max-w-[470px] px-4 py-8 animate-pulse">
+          <div className="mb-6 flex items-center gap-3">
+            <div className="h-10 w-10 rounded-full" style={{ backgroundColor: colors.lightBackground }} />
+            <div className="h-3 w-32 rounded" style={{ backgroundColor: colors.lightBackground }} />
+          </div>
+          <div className="mb-4 w-full rounded-2xl" style={{ aspectRatio: '3/4', backgroundColor: colors.lightBackground }} />
+          <div className="mb-2 h-3 w-3/4 rounded" style={{ backgroundColor: colors.lightBackground }} />
+          <div className="h-3 w-1/2 rounded" style={{ backgroundColor: colors.lightBackground }} />
         </div>
       </PageLayout>
     )
@@ -116,219 +122,144 @@ export default function PublicPostPage() {
   if (error || !post) {
     return (
       <PageLayout>
-        <div className="container mx-auto px-4 py-8 text-center">
-          <h1 className="text-2xl font-bold mb-4" style={{ color: colors.text }}>
+        <div className="container mx-auto px-4 py-24 text-center">
+          <h1 className="mb-3 text-2xl font-bold" style={{ color: colors.text }}>
             Post Not Found
           </h1>
-          <p className="mb-4" style={{ color: colors.hoverText }}>
-            The post you're looking for doesn't exist or has been removed.
+          <p className="mb-6" style={{ color: colors.hoverText }}>
+            The post you&apos;re looking for doesn&apos;t exist or has been removed.
           </p>
           <button
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg transition-colors"
-            style={{ backgroundColor: colors.brand, color: colors.background }}
+            onClick={() => router.push('/')}
+            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 font-semibold transition-transform hover:scale-105"
+            style={{ backgroundColor: colors.brand, color: '#000000' }}
           >
             <ArrowLeft size={16} />
-            Go Back
+            Back to Amatra
           </button>
         </div>
       </PageLayout>
     )
   }
 
+  const components: OutfitComponent[] = Object.entries(post.outfit.components ?? {}).map(
+    ([category, c]) => ({
+      imageUrl: c.url,
+      productName: c.productName,
+      category,
+    }),
+  )
+
+  // Match the app: show every slot that has a product name, in slot order.
+  const products = SLOT_ORDER
+    .map((slot) => ({ slot, c: post.outfit.components?.[slot] }))
+    .filter((x): x is { slot: string; c: ApiOutfitComponent } => !!x.c?.productName)
+
+  const pageUrl = `${SITE_URL}/public/post/${post.id}`
+
   return (
     <PageLayout>
-      <div className="container mx-auto px-6 py-8 max-w-7xl">
-        {/* Back Button */}
+      <div className="mx-auto w-full max-w-[470px] px-0 sm:px-4 py-4 sm:py-8">
+        {/* Back button */}
         <button
-          onClick={() => router.back()}
-          className="flex items-center gap-2 mb-6 transition-opacity hover:opacity-70"
+          onClick={() => router.push('/')}
+          className="mx-3 mb-3 flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
           style={{ color: colors.hoverText }}
         >
-          <ArrowLeft size={20} />
-          Back
+          <ArrowLeft size={18} />
+          Amatra
         </button>
 
-        {/* Hero Section - Image and Components Side by Side */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {/* Outfit Main Image */}
-          <div>
-            {post.outfit.imageUrl ? (
-              <div className="rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src={post.outfit.imageUrl}
-                  alt={post.outfit.name}
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            ) : (
-              <div className="rounded-2xl h-96 flex items-center justify-center" 
-                   style={{ backgroundColor: colors.lightBackground }}>
-                <div className="text-center" style={{ color: colors.hoverText }}>
-                  <User size={48} className="mx-auto mb-2" />
-                  <p>No outfit image available</p>
-                </div>
-              </div>
-            )}
-          </div>
+        {/* App-accurate post card */}
+        <div
+          className="overflow-hidden sm:rounded-2xl sm:border"
+          style={{ borderColor: colors.lightBackground }}
+        >
+          <PostCard
+            username={post.user.username}
+            outfitName={post.outfit.name || 'Outfit'}
+            userImage={post.user.profilePictureUrl || ''}
+            postImage={post.outfit.imageUrl}
+            caption={post.text || ''}
+            initialLikes={post.likeCount}
+            initialComments={post.commentCount}
+            timeAgo={formatRelativeTime(post.createdAt)}
+            components={components}
+            isCurrentUser={post.isCurrentUser}
+            shareUrl={pageUrl}
+          />
+        </div>
 
-          {/* Components Section */}
-          <div>
-            <h2 className="text-2xl font-bold mb-4" style={{ color: colors.text }}>
-              Wardrobe Components
-            </h2>
-            <div className="grid grid-cols-2 gap-4">
-              {Object.entries(post.outfit.components).map(([componentType, component]) => (
+        {/* Products — mirrors the app's Products screen; supports multiple pieces */}
+        {products.length > 0 && (
+          <div className="mt-6 px-3">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: colors.hoverText }}>
+                Products
+              </h2>
+              <span className="text-[11px]" style={{ color: colors.hoverText }}>
+                {products.length} {products.length === 1 ? 'piece' : 'pieces'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {products.map(({ slot, c }) => (
                 <div
-                  key={component.id}
-                  className="p-4 rounded-xl border shadow-md hover:shadow-lg transition-shadow"
-                  style={{ 
-                    backgroundColor: colors.background,
-                    borderColor: colors.lightBackground
-                  }}
+                  key={c.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border"
+                  style={{ borderColor: colors.lightBackground, backgroundColor: colors.background }}
                 >
-                  <div className="flex flex-col items-center text-center">
-                    {/* Component Type Label */}
-                    <div className="mb-2">
-                      <span className="text-xs font-medium uppercase tracking-wider px-2 py-1 rounded-full"
-                            style={{ 
-                              backgroundColor: colors.lightBackground,
-                              color: colors.hoverText
-                            }}>
-                        {componentType}
-                      </span>
-                    </div>
-                    
-                    {/* Component Image */}
-                    {component.url ? (
-                      <div className="w-20 h-20 rounded-lg overflow-hidden mb-2">
-                        <img
-                          src={component.url}
-                          alt={component.productName}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                  <div className="w-full overflow-hidden" style={{ aspectRatio: '1 / 1', backgroundColor: colors.lightBackground }}>
+                    {c.url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.url} alt={c.productName} className="h-full w-full object-cover" />
                     ) : (
-                      <div className="w-20 h-20 rounded-lg mb-2 flex items-center justify-center" 
-                           style={{ backgroundColor: colors.lightBackground }}>
-                        <User size={24} style={{ color: colors.icon }} />
+                      <div className="flex h-full w-full items-center justify-center">
+                        <User size={22} style={{ color: colors.icon }} />
                       </div>
                     )}
-                    
-                    {/* Product Name */}
-                    <h3 className="font-semibold text-sm mb-1" style={{ color: colors.text }}>
-                      {component.productName}
-                    </h3>
-                    
-                    {/* Product Link */}
-                    {component.productURL && (
-                      <a 
-                        href={component.productURL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs hover:underline"
-                        style={{ color: colors.brand }}
-                      >
-                        View Product
-                      </a>
-                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-1 p-2.5">
+                    <p className="text-[9px] font-bold uppercase tracking-wider" style={{ color: colors.hoverText }}>
+                      {SLOT_LABELS[slot] ?? slot}
+                    </p>
+                    <p className="text-[13px] font-semibold leading-snug" style={{ color: colors.text }} title={c.productName}>
+                      {c.productName || 'Unnamed piece'}
+                    </p>
+                    <div className="mt-auto pt-2">
+                      {c.productURL ? (
+                        <a
+                          href={c.productURL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-transform hover:scale-[1.03]"
+                          style={{ backgroundColor: colors.text, color: colors.background }}
+                        >
+                          <ShoppingBag size={12} /> Shop
+                        </a>
+                      ) : (
+                        <span className="text-[10px] italic" style={{ color: colors.hoverText }}>
+                          No product link
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-
-
-        {/* Post Info Section */}
-        <div className="mb-8">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
-              {post.user.profilePictureUrl ? (
-                <img 
-                  src={post.user.profilePictureUrl} 
-                  alt={post.user.username}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div 
-                  className="w-full h-full flex items-center justify-center"
-                  style={{ backgroundColor: colors.lightBackground }}
-                >
-                  <User size={24} style={{ color: colors.icon }} />
-                </div>
-              )}
-            </div>
-            <div>
-              <h3 className="font-semibold" style={{ color: colors.text }}>
-                {post.user.username}
-              </h3>
-              <div className="flex items-center gap-2 text-sm" style={{ color: colors.hoverText }}>
-                <Calendar size={14} />
-                {formatDate(post.createdAt)}
-              </div>
-            </div>
-          </div>
-
-          <h1 className="text-3xl font-bold mb-4 font-cormorant-garamond italic" style={{ color: colors.text }}>
-            {post.outfit.name || 'Outfit Details'}
-          </h1>
-
-          {post.text && (
-            <p className="text-lg leading-relaxed mb-4" style={{ color: colors.text }}>
-              {post.text}
-            </p>
-          )}
-
-          {/* Tags */}
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-4">
-              {post.tags.map((tag, index) => (
-                <span
-                  key={index}
-                  className="flex items-center gap-1 px-3 py-1 rounded-full text-sm"
-                  style={{ 
-                    backgroundColor: colors.lightBackground,
-                    color: colors.text
-                  }}
-                >
-                  <Tag size={12} />
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Engagement Stats */}
-          <div className="flex gap-6 text-sm" style={{ color: colors.hoverText }}>
-            <div className="flex items-center gap-1">
-              <Heart size={16} />
-              <span>{post.likeCount} likes</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <MessageCircle size={16} />
-              <span>{post.commentCount} comments</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Bookmark size={16} />
-              <span>{post.bookmarked ? 'Saved' : 'Not saved'}</span>
-            </div>
-          </div>
-        </div>
-
+        )}
 
         {/* Download CTA */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => window.open('https://apps.apple.com', '_blank')}
-            className="inline-block transition-transform hover:scale-105"
-          >
-            <img
-              src="/download/appStore.png"
-              alt="Download on App Store"
-              className="h-12 w-auto cursor-pointer"
-            />
-          </button>
+        <div className="mt-8 flex flex-col items-center gap-3 px-3 pb-4 text-center">
+          <p className="text-sm" style={{ color: colors.hoverText }}>
+            Create and share your own AI outfits on Amatra.
+          </p>
+          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" className="transition-transform hover:scale-105">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/download/appStore.png" alt="Download on the App Store" className="h-12 w-auto" />
+          </a>
         </div>
       </div>
     </PageLayout>

@@ -10,6 +10,8 @@ import {
   PiBookmark, PiBookmarkFill,
   PiDotsThree,
   PiAperture,
+  PiUser,
+  PiCheck,
 } from 'react-icons/pi';
 import type { OutfitComponent, PostCardProps } from '@/types/post';
 
@@ -26,6 +28,7 @@ const PostCard: React.FC<PostCardProps> = ({
   timeAgo,
   components = [],
   isCurrentUser = false,
+  shareUrl,
 }) => {
   const { colors, theme } = useTheme();
   const isLight = theme === 'light';
@@ -33,10 +36,29 @@ const PostCard: React.FC<PostCardProps> = ({
   const [likeCount, setLikeCount] = useState(initialLikes);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [captionExpanded, setCaptionExpanded] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   const handleLike = () => {
     setLikeCount(c => isLiked ? c - 1 : c + 1);
     setIsLiked(v => !v);
+  };
+
+  const handleShare = async () => {
+    if (!shareUrl) return;
+    const shareData = { title: `${outfitName} by @${username}`, text: `Check out this outfit by @${username} on Amatra`, url: shareUrl };
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 1800);
+      }
+    } catch {
+      /* user cancelled or share unsupported — no-op */
+    }
   };
 
   const separatorColor = isLight ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.09)';
@@ -57,11 +79,20 @@ const PostCard: React.FC<PostCardProps> = ({
               padding: 2,
             }}
           >
-            <img
-              src={userImage}
-              alt={username}
-              className="rounded-full object-cover w-full h-full"
-            />
+            {userImage ? (
+              <img
+                src={userImage}
+                alt={username}
+                className="rounded-full object-cover w-full h-full"
+              />
+            ) : (
+              <div
+                className="flex h-full w-full items-center justify-center rounded-full"
+                style={{ backgroundColor: `${colors.text}22` }}
+              >
+                <PiUser size={16} style={{ color: colors.text }} />
+              </div>
+            )}
           </div>
           <div className="min-w-0">
             <p
@@ -154,8 +185,17 @@ const PostCard: React.FC<PostCardProps> = ({
           <button>
             <PiChatCircle size={26} style={{ color: colors.text, opacity: 0.75 }} />
           </button>
-          <button>
-            <PiPaperPlaneTilt size={25} style={{ color: colors.text, opacity: 0.75 }} />
+          <button
+            onClick={handleShare}
+            disabled={!shareUrl}
+            aria-label="Share post"
+            title={shareCopied ? 'Link copied' : 'Share'}
+            className="transition-transform active:scale-90"
+          >
+            {shareCopied
+              ? <PiCheck size={25} style={{ color: colors.text }} />
+              : <PiPaperPlaneTilt size={25} style={{ color: colors.text, opacity: shareUrl ? 0.75 : 0.35 }} />
+            }
           </button>
         </div>
         <button onClick={() => setIsBookmarked(v => !v)}>

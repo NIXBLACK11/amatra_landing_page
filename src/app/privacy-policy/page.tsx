@@ -39,15 +39,15 @@ const sections = [
         content: "Amatra requests the following device permissions to enable core features:\n\nPhoto Library (Read): Amatra accesses your photo library so you can select photos of your clothing items to add to your virtual wardrobe. For example, when you tap \"Add Item\" in your wardrobe, you can choose a photo of a jacket from your camera roll; Amatra uses that image to represent the item in your wardrobe and to generate AI outfit combinations.\n\nPhoto Library (Write / Save): When you tap the download button on a wardrobe item, Amatra saves that image to your device's native photo library at your explicit request. Amatra only writes to your photo library when you initiate a save action.\n\nMedia Location (Android): On Android, Amatra requests the ACCESS_MEDIA_LOCATION permission as part of photo library access. This allows the system to include location metadata (EXIF GPS coordinates) embedded in photos. Amatra does not extract, store, or transmit any location coordinates from your photos.\n\nCamera: Amatra accesses your camera so you can take photos of clothing items directly within the app. For example, you can photograph a new shirt and instantly add it to your wardrobe without leaving the app.\n\nMicrophone: iOS requires microphone permission alongside camera access when an app uses the device camera. Amatra requests microphone permission as part of iOS camera functionality used to capture clothing photos. Amatra does not record, transmit, or store any audio from your microphone.",
       },
       {
-        title: "1.8 Account Feedback and Reports",
-        content: "When you delete your account, we collect your selected reason for leaving (chosen from a list: Something broken, Not getting value, Privacy concern, Better alternative, or Other) and an optional free-text explanation. This feedback is used solely to improve the Service and is not linked to your account after deletion.\n\nWhen you report another user's post, we collect the report itself (including your user ID and a reference to the reported content) so we can review and act on it. Reports are used exclusively for safety and moderation purposes.",
+        title: "1.8 Safety Data: Reports, Blocks, and Feedback",
+        content: "When you delete your account, we collect your selected reason for leaving (chosen from a list: Something broken, Not getting value, Privacy concern, Better alternative, or Other) and an optional free-text explanation. This feedback is used solely to improve the Service and is not linked to your account after deletion.\n\nWhen you report a post, comment, or user, we collect the report itself — including your user ID, the reason you selected, and a reference to the reported content or account — so our team can review and act on it. Reports are used exclusively for safety and moderation purposes and are not shared with the person you reported.\n\nWhen you block a user, we store that relationship (the blocker and the blocked account) to enforce its effects: their posts and comments are hidden from you; your profile is restricted to them so they can see only your username and not your posts, followers, following, likes, or other activity; and any follow relationship between you, in either direction, is removed. The blocked user is not notified, though a message is shown on your profile if they visit it. You can view and undo your blocks at any time in Settings → Blocked Users.",
       },
     ],
   },
   {
     id: "how-we-use",
     title: "2. How We Use Your Information",
-    content: "We use collected information to: provide and maintain the Service (including account management and wardrobe features); generate AI outfit compositions; personalise your feed and experience; send OTPs and service notifications; detect and prevent fraud and abuse; track referral codes; and comply with applicable laws.",
+    content: "We use collected information to: provide and maintain the Service (including account management and wardrobe features); generate AI outfit compositions; personalise your feed and experience; send OTPs and service notifications; detect and prevent fraud and abuse; operate content moderation, reporting, and blocking to keep the community safe; track referral codes; and comply with applicable laws.",
   },
   {
     id: "sharing",
@@ -142,7 +142,7 @@ export default function PrivacyPolicyPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Effective Date: May 22, 2026
+            Effective Date: July 5, 2026
           </motion.p>
           <motion.p
             className="font-geist-mono text-base max-w-2xl leading-relaxed mt-6"

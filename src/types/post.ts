@@ -15,4 +15,6 @@ export interface PostCardProps {
   timeAgo: string;
   components?: OutfitComponent[];
   isCurrentUser?: boolean;
+  /** When provided, the share button shares/copies this URL. */
+  shareUrl?: string;
 }
