@@ -15,7 +15,7 @@ const DownloadButtons: React.FC<DownloadButtonsProps> = ({ size = 'md', animated
     <>
       <button
         className={btnClass}
-        onClick={() => window.open('https://apps.apple.com', '_blank')}
+        onClick={() => window.open('https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871', '_blank')}
       >
         <img src="/download/appStore.png" alt="Download on App Store" className="w-full h-full object-contain" />
       </button>

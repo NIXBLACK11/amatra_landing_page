@@ -216,11 +216,11 @@ const jsonLd = [
       url: "https://amatra.co",
     },
     downloadUrl: [
-      "https://apps.apple.com/app/amatra",
+      "https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871",
       "https://play.google.com/store/apps/details?id=com.nixblack.amatra",
     ],
     installUrl: [
-      "https://apps.apple.com/app/amatra",
+      "https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871",
       "https://play.google.com/store/apps/details?id=com.nixblack.amatra",
     ],
     screenshot: [

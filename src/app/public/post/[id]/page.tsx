@@ -256,7 +256,7 @@ export default function PublicPostPage() {
           <p className="text-sm" style={{ color: colors.hoverText }}>
             Create and share your own AI outfits on Amatra.
           </p>
-          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" className="transition-transform hover:scale-105">
+          <a href="https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871" target="_blank" rel="noopener noreferrer" className="transition-transform hover:scale-105">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/download/appStore.png" alt="Download on the App Store" className="h-12 w-auto" />
           </a>

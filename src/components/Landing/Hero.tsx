@@ -116,7 +116,7 @@ const Hero: React.FC = () => {
             >
               <motion.button
                 className="w-[148px] h-[50px]"
-                onClick={() => window.open('https://apps.apple.com', '_blank')}
+                onClick={() => window.open('https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871', '_blank')}
                 whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.15 }}
