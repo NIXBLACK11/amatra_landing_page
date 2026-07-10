@@ -40,8 +40,9 @@ const Header: React.FC = () => {
             animate={{ y: hidden ? -90 : 0 }}
             transition={{ duration: 0.4, ease: [0.32, 0, 0.67, 0] }}
             style={{
-                backgroundColor: colors.background,
-                backdropFilter: 'none',
+                backgroundColor: scrolled ? `${colors.background}d9` : colors.background,
+                backdropFilter: scrolled ? 'blur(12px)' : 'none',
+                WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
                 borderBottom: `1px solid ${scrolled ? `${colors.text}0e` : 'transparent'}`,
                 transition: 'background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s',
             }}
@@ -132,7 +133,7 @@ const Header: React.FC = () => {
 
                     {/* Download CTA */}
                     <motion.button
-                        onClick={() => window.open('https://apps.apple.com', '_blank')}
+                        onClick={() => window.open('https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871', '_blank')}
                         className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full font-montserrat text-[13px] font-semibold transition-opacity hover:opacity-80"
                         style={{
                             backgroundColor: colors.text,
@@ -213,7 +214,7 @@ const Header: React.FC = () => {
                             <button
                                 className="w-full py-3 rounded-full font-montserrat text-sm font-semibold flex items-center justify-center gap-2"
                                 style={{ backgroundColor: colors.text, color: colors.background }}
-                                onClick={() => window.open('https://apps.apple.com', '_blank')}
+                                onClick={() => window.open('https://apps.apple.com/us/app/amatra-ai-outfit-tryon/id6775157871', '_blank')}
                             >
                                 Get the app
                                 <PiArrowUpRight size={14} />
