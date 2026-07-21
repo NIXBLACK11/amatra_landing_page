@@ -123,15 +123,6 @@ const Hero: React.FC = () => {
               >
                 <img src="/download/appStore.png" alt="Download Amatra AI Outfit Try-On App on the App Store" className="w-full h-full object-contain" />
               </motion.button>
-              <motion.button
-                className="w-[148px] h-[50px]"
-                onClick={() => window.open('https://play.google.com', '_blank')}
-                whileHover={{ scale: 1.04, y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-              >
-                <img src="/download/googlePlay.png" alt="Download Amatra AI Outfit Try-On App on Google Play" className="w-full h-full object-contain" />
-              </motion.button>
             </motion.div>
 
 

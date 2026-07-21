@@ -19,12 +19,6 @@ const DownloadButtons: React.FC<DownloadButtonsProps> = ({ size = 'md', animated
       >
         <img src="/download/appStore.png" alt="Download on App Store" className="w-full h-full object-contain" />
       </button>
-      <button
-        className={btnClass}
-        onClick={() => window.open('https://play.google.com', '_blank')}
-      >
-        <img src="/download/googlePlay.png" alt="Get it on Google Play" className="w-full h-full object-contain" />
-      </button>
     </>
   );
 

@@ -26,7 +26,7 @@ export const faqs: FAQGroup[] = [
       },
       {
         q: 'What platforms is Amatra available on?',
-        a: 'Amatra is available on both iOS (App Store) and Android (Google Play). It is built with React Native and supports both platforms natively.',
+        a: 'Amatra is available on both iOS (App Store). It is built with React Native and supports both platforms natively.',
       },
     ],
   },
