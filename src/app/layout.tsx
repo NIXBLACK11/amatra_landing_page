@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, DM_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/ui/LenisProvider";
+import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/context/ThemeContext";
 import CursorGlow from "@/components/ui/CursorGlow";
 
@@ -343,6 +344,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ThemeProvider>
+        <Analytics />
         <LenisProvider>
         <CursorGlow />
         {children}
