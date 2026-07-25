@@ -123,6 +123,23 @@ const Hero: React.FC = () => {
               >
                 <img src="/download/appStore.png" alt="Download Amatra AI Outfit Try-On App on the App Store" className="w-full h-full object-contain" />
               </motion.button>
+              <motion.a
+                className="w-[250px] h-[54px]"
+                href="https://www.producthunt.com/products/amatra?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-amatra"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.04, y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15 }}
+              >
+                <img
+                  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1204342&theme=light&t=1784964894154"
+                  alt="Amatra - Recreate any outfit. Make it yours. | Product Hunt"
+                  width="250"
+                  height="54"
+                  className="w-full h-full object-contain"
+                />
+              </motion.a>
             </motion.div>
 
 

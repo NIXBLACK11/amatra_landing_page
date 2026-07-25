@@ -94,16 +94,6 @@ const Features: React.FC = () => {
       link: undefined,
     },
     {
-      title: "Refer & Earn",
-      description: "Share your unique referral code with friends. When they join Amatra, you both earn in-app rewards. Grow the community and get rewarded for every person you bring along.",
-      image: undefined,
-      height: "300px",
-      span: false,
-      component: undefined,
-      backgroundColor: undefined,
-      link: undefined,
-    },
-    {
       title: "Safe Community",
       description: "See something that doesn't belong? Tap the three-dot menu on any post and report it. Our moderation team reviews every report to keep the feed a positive, trustworthy space for everyone.",
       image: undefined,
