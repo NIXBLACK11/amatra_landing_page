@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import { SITE_URL, SOCIAL_IMAGE_URL, socialImage } from "@/lib/metadata";
 
 const API_BASE = "https://api.amatra.co";
-const SITE_URL = "https://amatra.co";
-const FALLBACK_IMAGE = `${SITE_URL}/main_logo.png`;
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = data?.text
       ? `${data.text} — shared on Amatra by @${username}`
       : `An AI-composed outfit by @${username} on Amatra.`;
-    const image = data?.outfit?.imageUrl || FALLBACK_IMAGE;
+    const image = data?.outfit?.imageUrl || SOCIAL_IMAGE_URL;
 
     return {
       metadataBase: new URL(SITE_URL),
@@ -67,14 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         url: pageUrl,
         siteName: "Amatra",
         type: "article",
-        images: [{ url: FALLBACK_IMAGE, secureUrl: FALLBACK_IMAGE, width: 1200, height: 1200, alt: "Amatra" }],
+        images: [socialImage],
       },
       twitter: {
         card: "summary_large_image",
         title: "AI Outfit Try-On | Amatra",
         description:
           "View this AI-composed outfit on Amatra — the AI outfit try-on app.",
-        images: [FALLBACK_IMAGE],
+        images: [SOCIAL_IMAGE_URL],
       },
     };
   }

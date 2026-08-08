@@ -5,6 +5,7 @@ import LenisProvider from "@/components/ui/LenisProvider";
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/context/ThemeContext";
 import CursorGlow from "@/components/ui/CursorGlow";
+import { SITE_URL, SOCIAL_IMAGE_URL, socialImage } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,10 +35,8 @@ const dmSans = DM_Sans({
   weight: "400",
 });
 
-const BASE_URL = "https://amatra.co";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Amatra — AI Outfit Try-On App | Virtual Wardrobe & Fashion Community",
     template: "%s | Amatra",
@@ -77,26 +76,19 @@ export const metadata: Metadata = {
     "fashion community app",
     "style community",
   ],
-  authors: [{ name: "Amatra", url: BASE_URL }],
+  authors: [{ name: "Amatra", url: SITE_URL }],
   creator: "Amatra",
   publisher: "Amatra",
-  alternates: { canonical: BASE_URL },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     title: "Amatra — AI Outfit Try-On App | Virtual Wardrobe & Fashion Community",
     description:
       "Amatra is the AI-powered outfit try-on app. Upload your real clothes, build a virtual wardrobe, compose AI outfit images, and share your looks with a fashion community. Free on iOS & Android.",
-    url: BASE_URL,
+    url: SITE_URL,
     siteName: "Amatra",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Amatra — AI Outfit Try-On App | Virtual Wardrobe & Fashion Community",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
@@ -105,7 +97,7 @@ export const metadata: Metadata = {
       "Amatra is the AI-powered outfit try-on app. Upload your real clothes, build a virtual wardrobe, compose AI outfit images, and share your looks with a fashion community. Free on iOS & Android.",
     site: "@_AMATRA_",
     creator: "@_AMATRA_",
-    images: ["/og-image.png"],
+    images: [SOCIAL_IMAGE_URL],
   },
   icons: {
     icon: [

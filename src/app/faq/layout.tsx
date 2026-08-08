@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { faqs } from "@/data/faq";
+import { SOCIAL_IMAGE_URL, socialImage } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "FAQ — AI Outfit Try-On & Virtual Wardrobe Questions",
@@ -18,12 +19,14 @@ export const metadata: Metadata = {
     description:
       "Everything you need to know about Amatra — how the AI outfit try-on works, virtual wardrobe, social feed, and Premium.",
     url: "https://amatra.co/faq",
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "FAQ — AI Outfit Try-On & Virtual Wardrobe | Amatra",
     description:
       "Answers to common questions about Amatra — AI outfit try-on, virtual wardrobe, the social feed, and Premium plans.",
+    images: [SOCIAL_IMAGE_URL],
   },
 };
 
