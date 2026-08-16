@@ -1,5 +1,5 @@
 export interface UpdateItem {
-  date: string;
+  date?: string;
   title: string;
   description: string;
   status: 'launched' | 'coming-soon';
@@ -8,24 +8,25 @@ export interface UpdateItem {
 
 export const updates: UpdateItem[] = [
   {
-    date: '2024-03-30',
-    title: 'Fashion Feed + Virtual Try On',
-    description: 'Discover endless inspiration from fashion creators worldwide. Share your looks and build your style community with AR-powered virtual try-on technology.',
-    status: 'coming-soon',
-    version: 'v1.1',
+    date: '2026-07-21',
+    title: 'Amatra Launch',
+    description:
+      'Amatra is live with AI virtual try-on, outfit generation, fashion posts, profiles, follows, likes, comments, bookmarks, and more.',
+    status: 'launched',
+    version: 'v1.0.0',
   },
   {
-    date: '2024-04-15',
-    title: 'Better Feed',
-    description: 'Enhanced social fashion feed with improved algorithms, better content discovery, and seamless integration with your personal style preferences.',
-    status: 'coming-soon',
-    version: 'v1.2',
+    date: '2026-08-01',
+    title: 'Better Image Rendering',
+    description:
+      'Improved image rendering across Amatra for faster loading, better quality, and a smoother browsing experience.',
+    status: 'launched',
+    version: 'v1.0.1',
   },
   {
-    date: '2024-04-30',
     title: 'Messaging',
-    description: 'Connect with fashion creators and friends through our integrated messaging system. Share style tips, collaborate on looks, and build your fashion network.',
+    description:
+      'Connect with creators and friends directly on Amatra to share outfits, style ideas, and recommendations.',
     status: 'coming-soon',
-    version: 'v1.3',
   },
 ];

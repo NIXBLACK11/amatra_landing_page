@@ -55,9 +55,11 @@ export default function UpdatesPage() {
             </div>
 
             <div className="flex items-center gap-4 mb-3">
-              <span className="font-geist-mono text-sm" style={{ color: colors.text, opacity: 0.5 }}>
-                {formatDate(update.date)}
-              </span>
+              {update.date && (
+                <span className="font-geist-mono text-sm" style={{ color: colors.text, opacity: 0.5 }}>
+                  {formatDate(update.date)}
+                </span>
+              )}
               {update.version && (
                 <span className="font-geist-mono text-xs" style={{ color: colors.text, opacity: 0.35 }}>
                   {update.version}
